@@ -1,0 +1,417 @@
+{
+  "info": {
+    "name": "Evaluacion 04 - Gimnasio Microservicios",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Socios (Gateway 8080)",
+      "item": [
+        {
+          "name": "Registrar socio",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/socios"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"71234567\",\n  \"nombres\": \"Carlos Andres\",\n  \"apellidos\": \"Quispe Rojas\",\n  \"correo\": \"carlos.quispe@gmail.com\",\n  \"telefono\": \"987654321\",\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar socios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/socios"
+            }
+          }
+        },
+        {
+          "name": "Buscar socio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/socios/4"
+            }
+          }
+        },
+        {
+          "name": "Actualizar socio",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/socios/4"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"71234567\",\n  \"nombres\": \"Carlos Andres\",\n  \"apellidos\": \"Quispe Rojas\",\n  \"correo\": \"carlos.andres@gmail.com\",\n  \"telefono\": \"912345678\",\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR datos invalidos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/socios"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"123\",\n  \"nombres\": \"\",\n  \"apellidos\": \"Perez\",\n  \"correo\": \"correo-malo\",\n  \"telefono\": \"12345\",\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR socio inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/socios/999"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Planes (Gateway 8080)",
+      "item": [
+        {
+          "name": "Registrar plan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/planes"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Plan Trimestral\",\n  \"descripcion\": \"Sala de maquinas y clases grupales\",\n  \"precio\": 300.0,\n  \"duracionMeses\": 3,\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar planes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/planes"
+            }
+          }
+        },
+        {
+          "name": "Actualizar plan",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/planes/4"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Plan Trimestral\",\n  \"descripcion\": \"Sala de maquinas, clases grupales y piscina\",\n  \"precio\": 320.5,\n  \"duracionMeses\": 3,\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR precio negativo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/planes"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Plan Malo\",\n  \"descripcion\": \"Precio incorrecto\",\n  \"precio\": -50,\n  \"duracionMeses\": 1,\n  \"estado\": \"ACTIVO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Membresias (Gateway 8080)",
+      "item": [
+        {
+          "name": "Registrar membresia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSocio\": 4,\n  \"idPlan\": 4,\n  \"fechaInicio\": \"2026-12-01\",\n  \"fechaFin\": \"2027-03-01\",\n  \"estado\": \"ACTIVA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR fechas invalidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSocio\": 4,\n  \"idPlan\": 4,\n  \"fechaInicio\": \"2027-03-01\",\n  \"fechaFin\": \"2026-12-01\",\n  \"estado\": \"ACTIVA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "ERROR socio inexistente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSocio\": 999,\n  \"idPlan\": 4,\n  \"fechaInicio\": \"2026-12-01\",\n  \"fechaFin\": \"2027-03-01\",\n  \"estado\": \"ACTIVA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar membresias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias"
+            }
+          }
+        },
+        {
+          "name": "Membresias por socio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias/socio/4"
+            }
+          }
+        },
+        {
+          "name": "Actualizar membresia",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias/4"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSocio\": 4,\n  \"idPlan\": 4,\n  \"fechaInicio\": \"2026-12-01\",\n  \"fechaFin\": \"2027-04-01\",\n  \"estado\": \"ACTIVA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "OpenFeign y Resilience4j",
+      "item": [
+        {
+          "name": "Detalle de membresia (OpenFeign)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias/4/detalle"
+            }
+          }
+        },
+        {
+          "name": "Estado del Circuit Breaker",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8083/actuator/circuitbreakers"
+            }
+          }
+        },
+        {
+          "name": "Registrar con socio-service caido (503)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idSocio\": 4,\n  \"idPlan\": 4,\n  \"fechaInicio\": \"2027-04-02\",\n  \"fechaFin\": \"2027-07-02\",\n  \"estado\": \"ACTIVA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar",
+      "item": [
+        {
+          "name": "Eliminar membresia",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/membresias/4"
+            }
+          }
+        },
+        {
+          "name": "Eliminar plan",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/planes/4"
+            }
+          }
+        },
+        {
+          "name": "Eliminar socio",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/socios/4"
+            }
+          }
+        },
+        {
+          "name": "ERROR eliminar socio inexistente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/socios/4"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
